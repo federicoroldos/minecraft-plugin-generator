@@ -1,4 +1,4 @@
-# minecraft-plugins-generator
+# minecraft-plugin-generator
 
 A [Claude Code](https://claude.com/claude-code) skill that generates complete, production-ready Minecraft Spigot/Paper/Bukkit plugins from a high-level description.
 
@@ -9,13 +9,13 @@ Describe what you want your server to do — custom commands, events, GUIs, econ
 Clone this repo into your Claude Code skills directory, using the skill name as the folder name:
 
 ```bash
-git clone https://github.com/<your-username>/minecraft-plugins-generator.git ~/.claude/skills/minecraft-plugin-generator
+git clone https://github.com/<your-username>/minecraft-plugin-generator.git ~/.claude/skills/minecraft-plugin-generator
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/<your-username>/minecraft-plugins-generator.git "$env:USERPROFILE\.claude\skills\minecraft-plugin-generator"
+git clone https://github.com/<your-username>/minecraft-plugin-generator.git "$env:USERPROFILE\.claude\skills\minecraft-plugin-generator"
 ```
 
 The folder must be named `minecraft-plugin-generator` so Claude Code can match it to the skill defined in `SKILL.md`.
