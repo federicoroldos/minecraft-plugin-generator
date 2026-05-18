@@ -77,12 +77,22 @@ Read `references/common-templates.md` for boilerplate starting points. Adapt the
 
 ---
 
-## Step 4 — Summarize and instruct
+## Step 4 — Build the jar automatically
 
-After generating, provide:
-1. What each class does and why it exists
-2. Build and install instructions (`mvn clean package`, copy to `plugins/`, restart)
-3. Any known limitations or suggested next steps
+After generating all files, **always build the plugin** so the user gets a ready-to-drop jar without asking. Do not skip this step or wait for the user to request it.
+
+1. Run `mvn -v` once to confirm Maven is available. If it's missing, tell the user to install Maven (or a JDK 17+) and stop — don't try to work around it.
+2. From the plugin directory, run `mvn -q clean package` (timeout ~180s; first build downloads dependencies and can take a minute).
+3. If the build fails, read the Maven output, fix the source, and rebuild. Don't hand back a broken project.
+4. Locate the produced jar in `target/<artifactId>-<version>.jar` and report its **absolute path** to the user in bold so it's easy to copy.
+
+## Step 5 — Summarize and instruct
+
+After the build succeeds, provide:
+1. The absolute path of the built jar — this is the thing the user drops into `plugins/`
+2. What each class does and why it exists (brief)
+3. Install instructions: copy jar to `plugins/`, restart the server
+4. Any known limitations or suggested next steps
 
 ---
 
